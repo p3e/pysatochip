@@ -1,0 +1,50 @@
+{
+  "vault-btc-eth-v0.1.0-pre.1": {
+    "SHA256SUMS": {
+      "sha256": "ad897c33b5cde53ae568477f2ad9ac5f8010f600781655339b2f4ea7a36145d4",
+      "size": 560
+    },
+    "VALIDATION.json": {
+      "sha256": "56ef589910b0245a240d15e9c14e871d4fe23858f89ad6dfecfb34ed062f95d0",
+      "size": 1720
+    },
+    "manifest.json": {
+      "sha256": "901fd8eb9d35311cef2560d1e396a8413c9516e67a0e3d8c125bf43094b2dd55",
+      "size": 19293
+    },
+    "vault-btc-eth-0.1.0-pre.1.cap": {
+      "sha256": "f139de48ca57dbce3cb0454d8bcbcbf73045e994bcf3ac74168f9668ca41d220",
+      "size": 114572
+    },
+    "vault-firmware-0.1.0-pre.1-source.tar.gz": {
+      "sha256": "5d0dfb54af86782edba05e0e25a4aefefda26a47931e3ed4640492211a8eaeb1",
+      "size": 762677
+    }
+  },
+  "vault-xmr-v0.1.0-pre.1": {
+    "SHA256SUMS": {
+      "sha256": "ad897c33b5cde53ae568477f2ad9ac5f8010f600781655339b2f4ea7a36145d4",
+      "size": 560
+    },
+    "VALIDATION.json": {
+      "sha256": "56ef589910b0245a240d15e9c14e871d4fe23858f89ad6dfecfb34ed062f95d0",
+      "size": 1720
+    },
+    "manifest.json": {
+      "sha256": "901fd8eb9d35311cef2560d1e396a8413c9516e67a0e3d8c125bf43094b2dd55",
+      "size": 19293
+    },
+    "vault-firmware-0.1.0-pre.1-source.tar.gz": {
+      "sha256": "5d0dfb54af86782edba05e0e25a4aefefda26a47931e3ed4640492211a8eaeb1",
+      "size": 762677
+    },
+    "vault-xmr-0.1.0-pre.1.cap": {
+      "sha256": "1c8e734684b80f0380e0bc090fb7dcb423ec3efc269b1cf0ea6e958a002088a7",
+      "size": 329780
+    },
+    "vault-xmr-diagnostic-0.1.0-pre.1.cap": {
+      "sha256": "fc06d719cff653ede4532d43deceef322b50b125a1b8baff30919407ee4eb7d6",
+      "size": 334271
+    }
+  }
+}

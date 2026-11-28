@@ -1,6 +1,6 @@
 # Qualification at publication
 
-Vault Firmware 0.1.0-pre.1 is a development prerelease, not production certification.
+Vault 0.1.0-pre.1 is a development prerelease, not production certification.
 
 ## BTC / ETH
 

@@ -1,4 +1,4 @@
-P3E's first **Vault Firmware BTC / ETH** prerelease for Java Card 3.0.4.
+P3E's first **Vault BTC / ETH** prerelease for Java Card 3.0.4.
 
 Includes the current portable Satochip-derived source, a newly built CAP,
 corresponding source archive, SHA-256 checksums, attribution and build instructions.

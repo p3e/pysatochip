@@ -1,17 +1,20 @@
-## Command Line Interface
+# Vault Python SDK — command-line reference
+
+Vault retains the upstream `pysatochip` package and `satochip-cli` command.
+See the [SDK guide](docs/PYTHON_SDK.md) and [credits](CREDITS.md).
 
 You can access most of Pysatochip functionality through a command line client `satochip-cli`. This can be used with _Satochip_, _Satodime_ and _Seedkeeper_.
 
 There are a wide range of available commands, each with their own relevant options. The best way to find these is with the `--help` argument:
 
 ```commandline
-python3 satochip-cli --help
+satochip-cli --help
 ```
 
 You can have more info about a specific command by using the `--help` argument:
 
 ```commandline
-python3 satochip-cli satochip-sign-message --help
+satochip-cli satochip-sign-message --help
 ```
 
 _There are also some general tools, such as those required to decrypt encrypted Seedkeeper JSON backups. (These can be accessed either standalone or via the module)_
@@ -33,16 +36,12 @@ doing so would only check that the file is internally consistent.
 
 ## installation
 
-To install Pysatochip with the command line feature, you can use this command:
+To install this Vault checkout with the command-line feature, run from the repository root:
 
 ```commandline
-python3 -m pip install pysatochip[CLI]
+python3 -m pip install -e ".[CLI]"
 ```
-Or, to install from sources: 
-
-```commandline
-python3 setup.py install[CLI]
-```
+The separately published `pysatochip` package on PyPI is the upstream distribution.
 
 ## Common operations
 

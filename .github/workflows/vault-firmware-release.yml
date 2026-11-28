@@ -1,9 +1,18 @@
-name: Publish Vault Firmware prereleases
+name: Maintain Vault release metadata
 
 on:
   push:
     branches: [master]
-    paths: ['firmware/releases/0.1.0-pre.1/manifest.json']
+    paths:
+      - 'CREDITS.md'
+      - 'LICENSES/**'
+      - 'firmware/NOTICE.md'
+      - 'firmware/licenses/**'
+      - 'firmware/releases/0.1.0-pre.1/*.md'
+      - 'firmware/releases/0.1.0-pre.1/original-assets.json'
+      - 'firmware/scripts/publish_release.py'
+      - 'firmware/scripts/verify_release.py'
+      - '.github/workflows/vault-firmware-release.yml'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +24,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'p3e/pysatochip' && github.ref == 'refs/heads/master'
+    if: github.repository == 'p3e/vault-firmware' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,9 +32,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Check metadata update guards
+        run: python3 -m unittest discover -s firmware/scripts/tests -v
       - name: Verify source and binary manifest
-        run: python3 firmware/scripts/verify_release.py
-      - name: Publish verified assets as prereleases
+        run: python3 firmware/scripts/verify_release.py --source-commit 319a7c03a6b046bfc7a002f81f6b3d9614af3912
+      - name: Update release titles, credits and attribution supplement
         run: python3 firmware/scripts/publish_release.py
         env:
           GH_TOKEN: ${{ github.token }}

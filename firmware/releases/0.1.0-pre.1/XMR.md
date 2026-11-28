@@ -1,4 +1,4 @@
-P3E's first **Vault Firmware XMR** prerelease for the J3R180.
+P3E's first **Vault XMR** prerelease for the J3R180.
 
 Two explicitly separate builds of the XMR applet are provided:
 

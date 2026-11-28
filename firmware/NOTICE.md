@@ -1,6 +1,6 @@
-# Vault Firmware — attribution and license scope
+# Vault — attribution and license scope
 
-Vault Firmware is P3E's distribution of the BTC/ETH applet and the separate
+Vault is P3E's distribution of the BTC/ETH applet and the separate
 Vault XMR applet. Branding does not replace the original authorship or licenses.
 The technical `org.satochip` namespace, AIDs and protocol names are retained for
 compatibility; this is not an official Satochip, Ledger or Trezor release.
@@ -20,3 +20,17 @@ The Java Card SDK and simulator are external dependencies and are not bundled.
 The Python SDK at the repository root remains `pysatochip`, under its existing
 LGPL v3 distribution license and individual file notices. The firmware license
 does not replace that license or rename the Python package.
+
+## Complete attribution
+
+[CREDITS.md](../CREDITS.md) maps the reused source and research references to
+their upstream repositories. In particular, the NFC helper derives from
+Status/Keycard (Apache-2.0), and big-integer multiplication also derives from
+OpenCryptoProject/JCMathLib (MIT). Their complete notices are retained in
+`licenses/LICENSE-Keycard` and `licenses/LICENSE-JCMathLib` alongside the
+existing Monero, Ledger, JCEd25519 and c25519 notices. SDK-specific notices are
+under `../LICENSES/` and in the original Python headers.
+
+The original 0.1.0-pre.1 archives are immutable. Their release descriptions link
+to the current credits and provide a separate attribution supplement. This
+documentation update does not change any CAP, Java implementation or protocol.

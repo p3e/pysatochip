@@ -1,4 +1,4 @@
-# Vault Firmware
+# Vault
 
 P3E smart-card firmware for Bitcoin, Ethereum and Monero, targeting the J3R180.
 
@@ -38,7 +38,17 @@ The XMR sources are materialized snapshots, including their fixed `XmrProfile`.
 There is no dependency on private reports, local wallet files or research folders.
 Source hashes and CAP component hashes are recorded in the release manifest.
 CAP ZIP timestamps can differ on rebuild; compare `.cap` component contents with
-`python3 scripts/verify_release.py --rebuilt` after building all three modules.
+the following command after building all three modules:
+
+```sh
+python3 scripts/verify_release.py --rebuilt --source-commit 319a7c03a6b046bfc7a002f81f6b3d9614af3912
+```
+
+The manifest belongs to that original release commit. Current documentation and
+branding may evolve without rewriting its source archive, checksums or tags.
+To reproduce the complete original archive, check out either release tag and
+run its `package_release.py`; the archive is immutable. Current attribution is
+also supplied separately on the release page.
 
 ## Compatibility
 
@@ -55,4 +65,4 @@ verified recovery plan; a generic CAP loader alone does not configure a wallet.
 This publication contains firmware and the existing Python SDK, not the Vault
 desktop application or a newly qualified installer. SOL is not supported.
 
-Read [attribution](NOTICE.md) and the [license](LICENSE) before redistribution.
+Read the [complete credits](../CREDITS.md), [attribution](NOTICE.md) and the [license](LICENSE) before redistribution.

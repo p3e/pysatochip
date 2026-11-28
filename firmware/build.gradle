@@ -1,4 +1,4 @@
-// Vault Firmware distribution build. No task connects to a physical card.
+// Vault distribution build. No task connects to a physical card.
 subprojects {
     apply plugin: 'java'
     if (JavaVersion.current() < JavaVersion.VERSION_17) throw new GradleException('JDK 17 or newer required')

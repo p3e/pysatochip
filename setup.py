@@ -2,7 +2,7 @@ import setuptools
 import importlib.util
 import shutil, os
 
-with open("README.md", "r") as fh:
+with open("docs/PYTHON_SDK.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 with open('requirements.txt') as f:
@@ -20,18 +20,18 @@ setuptools.setup(
     name="pysatochip", 
     version= version.PYSATOCHIP_VERSION,
     author="Toporin",
+    maintainer="P3E",
     author_email="satochip.wallet@gmail.com",
     description="Simple python library to communicate with a Satochip hardware wallet",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/Toporin/pysatochip",
+    url="https://github.com/p3e/vault-firmware",
     project_urls={
-        'Github': 'https://github.com/Toporin',
-        'Webshop': 'https://satochip.io/',
-        'Telegram': 'https://t.me/Satochip',
-        'Twitter': 'https://twitter.com/satochip',
-        'Source': 'https://github.com/Toporin/pysatochip/',
-        'Tracker': 'https://github.com/Toporin/pysatochip/issues',
+        'Source': 'https://github.com/p3e/vault-firmware',
+        'Tracker': 'https://github.com/p3e/vault-firmware/issues',
+        'Credits': 'https://github.com/p3e/vault-firmware/blob/master/CREDITS.md',
+        'Upstream SDK': 'https://github.com/Toporin/pysatochip',
+        'Upstream firmware': 'https://github.com/Toporin/SatochipApplet',
     },
     install_requires=requirements,
     extras_require={

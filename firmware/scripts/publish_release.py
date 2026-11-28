@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Publish two prereleases from reviewed assets. Never replace a published asset."""
+"""Refresh Vault release metadata and notices; never replace original artifacts."""
+import gzip
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import re
-import tempfile
-import urllib.error
+import tarfile
 import urllib.parse
 import urllib.request
 
-from package_release import package
-from verify_release import RELEASE
+from verify_release import ROOT, RELEASE, verify
 
-REPO = 'p3e/pysatochip'
+REPO = 'p3e/vault-firmware'
 BASE = f'https://api.github.com/repos/{REPO}'
+SOURCE_COMMIT = '319a7c03a6b046bfc7a002f81f6b3d9614af3912'
 
 
 def request(url, method='GET', payload=None, binary=False):
@@ -27,62 +28,86 @@ def request(url, method='GET', payload=None, binary=False):
         'Accept': 'application/vnd.github+json',
         'Content-Type': 'application/octet-stream' if binary else 'application/json',
         'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'Vault-Firmware-release',
+        'User-Agent': 'Vault-release',
     })
     with urllib.request.urlopen(req, timeout=60) as response:
         return json.load(response)
 
 
+def attribution_bundle():
+    """Package public notices only, with stable timestamps and explicit roots."""
+    repo = ROOT.parent
+    paths = [repo / 'CREDITS.md', repo / 'LICENSE', ROOT / 'LICENSE', ROOT / 'NOTICE.md']
+    for directory in (repo / 'LICENSES', ROOT / 'licenses'):
+        paths.extend(sorted(directory.iterdir()))
+    raw = io.BytesIO()
+    with gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as gz:
+        with tarfile.open(fileobj=gz, mode='w', format=tarfile.PAX_FORMAT) as tar:
+            for path in sorted(paths):
+                if path.is_symlink() or not path.is_file():
+                    raise ValueError(f'Unexpected attribution file: {path.name}')
+                data = path.read_bytes()
+                info = tarfile.TarInfo('vault-attribution/' + str(path.relative_to(repo)))
+                info.size, info.mode, info.mtime = len(data), 0o644, 0
+                tar.addfile(info, io.BytesIO(data))
+    return raw.getvalue()
+
+
+def validate_release(release, expected):
+    if release['draft'] or not release['prerelease'] or release['target_commitish'] != SOURCE_COMMIT:
+        raise ValueError('Existing prerelease does not match the original publication')
+    assets = {asset['name']: asset for asset in release['assets']}
+    for name, pin in expected.items():
+        asset = assets.get(name)
+        if (asset is None or asset.get('state') != 'uploaded' or
+                asset.get('digest') != 'sha256:' + pin['sha256'] or asset.get('size') != pin['size']):
+            raise ValueError(f'Original release asset changed or missing: {name}')
+
+
 def publish():
     if os.environ.get('GITHUB_REPOSITORY') != REPO or os.environ.get('GITHUB_REF') != 'refs/heads/master':
-        raise ValueError('Release publishing is restricted to the upstream master branch')
+        raise ValueError('Release metadata updates require the Vault master branch')
     commit = os.environ['GITHUB_SHA']
     if not re.fullmatch('[0-9a-f]{40}', commit):
-        raise ValueError('Invalid source commit')
-    with tempfile.TemporaryDirectory(prefix='vault-release-') as temp:
-        assets = package(Path(temp))
-        # Both releases include all corresponding source, licenses, validation,
-        # and the same complete checksum inventory. Only relevant CAPs attach.
-        for kind, title, note in [('btc-eth', 'BTC / ETH', 'BTC-ETH.md'), ('xmr', 'XMR', 'XMR.md')]:
-            tag = f'vault-{kind}-v0.1.0-pre.1'
-            selected = [p for p in assets if not p.name.endswith('.cap') or
-                        (kind == 'btc-eth' and 'btc-eth' in p.name) or
-                        (kind == 'xmr' and 'xmr' in p.name)]
-            existing = None
-            # Listing includes drafts for the authenticated repository token.
-            for rel in request(BASE + '/releases?per_page=100'):
-                if rel['tag_name'] == tag:
-                    existing = rel
-                    break
-            body = (RELEASE / note).read_text() + f'\n\nSource commit: `{commit}`.\n'
-            if existing is None:
-                existing = request(BASE + '/releases', 'POST', {
-                    'tag_name': tag, 'target_commitish': commit,
-                    'name': f'Vault Firmware — {title} 0.1.0-pre.1',
-                    'body': body, 'draft': True, 'prerelease': True, 'make_latest': 'false',
-                })
-            elif existing['target_commitish'] != commit:
-                raise ValueError(f'Release {tag} already targets a different commit')
-            remote = {a['name']: a for a in existing['assets']}
-            for path in selected:
-                expected = 'sha256:' + hashlib.sha256(path.read_bytes()).hexdigest()
-                if path.name in remote:
-                    if remote[path.name].get('digest') != expected:
-                        raise ValueError(f'Refusing to replace a different asset: {path.name}')
-                    continue
-                if not existing['draft']:
-                    raise ValueError('Published release is incomplete; refusing to mutate it')
-                url = existing['upload_url'].split('{', 1)[0] + '?' + urllib.parse.urlencode({'name': path.name})
-                uploaded = request(url, 'POST', path.read_bytes(), binary=True)
-                if uploaded.get('digest') != expected or uploaded.get('state') != 'uploaded':
-                    raise ValueError('Uploaded asset did not verify')
-            if existing['draft']:
-                existing = request(BASE + f"/releases/{existing['id']}", 'PATCH', {
-                    'body': body, 'draft': False, 'prerelease': True, 'make_latest': 'false',
-                })
-            if not existing['prerelease']:
-                raise ValueError('Release must remain a prerelease')
-            print(existing['html_url'])
+        raise ValueError('Invalid documentation commit')
+    verify(source_commit=SOURCE_COMMIT)
+    inventory = json.loads((RELEASE / 'original-assets.json').read_text())
+    data = attribution_bundle()
+    digest = hashlib.sha256(data).hexdigest()
+    name = f'vault-attribution-{digest[:16]}.tar.gz'
+    # Validate both releases before any mutation. Original CAPs, source archive,
+    # checksums and tags are never created, replaced, moved or deleted here.
+    releases = []
+    for kind, title, note in [('btc-eth', 'BTC / ETH', 'BTC-ETH.md'), ('xmr', 'XMR', 'XMR.md')]:
+        tag = f'vault-{kind}-v0.1.0-pre.1'
+        release = request(BASE + '/releases/tags/' + tag)
+        validate_release(release, inventory[tag])
+        ref = request(BASE + '/git/ref/tags/' + tag)
+        if ref['object']['type'] != 'commit' or ref['object']['sha'] != SOURCE_COMMIT:
+            raise ValueError('Original release tag has moved')
+        releases.append((release, title, note, inventory[tag]))
+    for release, title, note, expected in releases:
+        remote = {asset['name']: asset for asset in release['assets']}
+        if name in remote:
+            if remote[name].get('digest') != 'sha256:' + digest or remote[name].get('state') != 'uploaded':
+                raise ValueError('Existing attribution asset differs')
+        else:
+            url = release['upload_url'].split('{', 1)[0] + '?' + urllib.parse.urlencode({'name': name})
+            uploaded = request(url, 'POST', data, binary=True)
+            if uploaded.get('digest') != 'sha256:' + digest or uploaded.get('state') != 'uploaded':
+                raise ValueError('Uploaded attribution supplement did not verify')
+        body = (RELEASE / note).read_text()
+        body += (f'\n\nOriginal firmware/source commit: `{SOURCE_COMMIT}`.\n\n'
+                 f'Project: [Vault](https://github.com/{REPO}). '
+                 f'[Full credits and code provenance](https://github.com/{REPO}/blob/{commit}/CREDITS.md).\n\n'
+                 f'The original CAPs, source archive, checksums and tags are unchanged. '
+                 f'Updated credits and license notices are also attached as `{name}` '
+                 f'(SHA-256 `{digest}`). This supplement is separate from the original `SHA256SUMS`.\n')
+        updated = request(BASE + f"/releases/{release['id']}", 'PATCH', {
+            'name': f'Vault — {title} 0.1.0-pre.1', 'body': body,
+        })
+        validate_release(updated, expected)
+        print(updated['html_url'])
 
 
 if __name__ == '__main__':

@@ -4,6 +4,24 @@ Guidance for AI coding agents working on this repository. Read this before makin
 
 ## Project overview
 
+**Vault** is P3E's smart-card firmware distribution at
+https://github.com/p3e/vault-firmware. `firmware/btc-eth`, `firmware/xmr` and
+`firmware/xmr-candidate` contain the portable applet, tested XMR snapshot and
+diagnostic XMR candidate. `README.md` is the Vault project homepage;
+`CREDITS.md` and `firmware/NOTICE.md` document provenance and license scope.
+Preserve the Java namespaces, AIDs and original copyright/license headers.
+The original release manifests and CAPs are frozen; use the pinned source
+commit to verify historical archives after documentation changes.
+
+Firmware build instructions are in `firmware/README.md`. Tests are simulator-only
+and no Gradle task should install, erase or connect to a card. GitHub Actions
+maintains the existing prerelease metadata and attribution supplement while
+preserving the original tags and assets. Firmware changes need converter and
+relevant simulator checks; documentation/link changes need link and packaging
+checks. The Python-specific guidance below applies to the retained SDK.
+
+### Python SDK
+
 **pysatochip** is a Python client library for the Satochip hardware wallet and its sibling
 javacard applets (SeedKeeper, Satodime, Satocash). It talks to smartcards over PC/SC using
 `pyscard`, exchanging APDUs with the on-card applet
@@ -62,7 +80,7 @@ clients such as Electrum and Electrum forks, plus a bundled command-line tool (`
 - `tests/` — offline unit tests (no card needed); see Testing.
 - `test_satochip.py`, `test_satochip_taproot.py`, `test_satochip_musig2.py`,
   `test_seedkeeper.py` (repo root) — hardware tests requiring a real card; see Testing.
-- Docs: `README.md` (library + tests), `README-CLI.md` (CLI usage), `CHANGELOG.md`.
+- Docs: `docs/PYTHON_SDK.md` (library + tests), `README-CLI.md` (CLI usage), `CHANGELOG.md`.
 
 ## Build and install
 
@@ -77,7 +95,7 @@ There is no `pyproject.toml`; packaging is setuptools-based:
   `python setup.py install`.
 - Distribution: `python -m build` (or `setup.py sdist bdist_wheel`) produces wheel + sdist
   in `dist/`; published to PyPI. `MANIFEST.in` grafts the package, includes
-  README/CHANGELOG/LICENSE/requirements plus the root `satochip_cli.py`, and excludes
+  README/SDK documentation/CREDITS/LICENSES/CHANGELOG/LICENSE/requirements plus the root `satochip_cli.py`, and excludes
   `*.py[cod]` and `__pycache__` so the sdist stays source-only — the graft would otherwise
   sweep in the build machine's bytecode (git ignores do not apply to `MANIFEST.in`).
 - Wipe `build/` and `pysatochip.egg-info/` before a release build: `SOURCES.txt` caches the
@@ -203,5 +221,6 @@ production. These suites are deliberately excluded from `tests/run_all.py`.
    per release with a prose explanation of the *why*.
 3. Build sdist + wheel into `dist/`, publish to PyPI as `pysatochip`.
 
-There is no CI configuration in this repository; run `python tests/run_all.py` (and the
-relevant hardware suite if you touched APDU-level code) before considering work done.
+For Python changes, run `python tests/run_all.py`. Hardware suites require a
+development card and are not part of ordinary CI. Never run them for a branding
+or documentation-only update. Firmware metadata checks run in GitHub Actions.

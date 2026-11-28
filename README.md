@@ -1,3 +1,22 @@
+# Vault Firmware
+
+P3E's smart-card firmware for Bitcoin, Ethereum and Monero.
+
+- [Firmware source, build instructions and compatibility](firmware/README.md)
+- [Downloads](https://github.com/p3e/pysatochip/releases)
+- [Qualification and current limits](firmware/QUALIFICATION.md)
+- [Upstream attribution and licenses](firmware/NOTICE.md)
+
+The first releases are **prereleases**. The XMR package includes the tested
+funded-test build and a clearly separate diagnostic candidate. The desktop
+application's normal XMR release gates remain closed.
+
+The existing Python SDK is retained below, with its original package name and
+license. Vault Firmware is maintained by P3E and derives from the upstream
+projects credited in the source; this is not an official Satochip distribution.
+
+---
+
 # Pysatochip 
 
   Licence: LGPL v3

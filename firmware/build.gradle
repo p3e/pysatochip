@@ -1,0 +1,69 @@
+// Vault Firmware distribution build. No task connects to a physical card.
+subprojects {
+    apply plugin: 'java'
+    if (JavaVersion.current() < JavaVersion.VERSION_17) throw new GradleException('JDK 17 or newer required')
+    def sdk = rootProject.findProperty('javacardSdk') ?: System.getenv('JAVACARD_SDK')
+    if (!sdk) throw new GradleException('Set JAVACARD_SDK to jc320v25.0_kit, or pass -PjavacardSdk=/path/to/jc320v25.0_kit')
+    repositories {
+        mavenCentral()
+        maven { url = uri('https://jitpack.io') }
+        maven { url = uri('https://mvn.javacard.pro/maven/') }
+        maven { url = uri('https://mvn.javacard.pro/public-snapshots/') }
+    }
+    configurations { javacardTool }
+    configurations.all {
+        exclude group:'org.bouncycastle',module:'bcprov-jdk15on'
+        exclude group:'org.bouncycastle',module:'bcprov-jdk15to18'
+    }
+    dependencies {
+        javacardTool 'com.github.martinpaljak:ant-javacard:26.05.15'
+        compileOnly files("$sdk/lib/api_classic-3.0.4.jar")
+        testImplementation 'pro.javacard:jcardengine:26.09.15-20260928.050453-6'
+        testImplementation 'com.github.Toporin.Satochip-Java:satochip-desktop:0.3.4'
+        testImplementation 'org.bitcoinj:bitcoinj-core:0.16.2'
+        testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
+        testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.2'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+    compileJava { sourceCompatibility='8'; targetCompatibility='8'; options.compilerArgs << '-Xlint:-options' }
+    test {
+        useJUnitPlatform { excludeTags 'manual', 'benchmark' }
+        systemProperty 'org.satochip.test.target', 'simulator'
+        testLogging { events 'failed', 'skipped'; showStandardStreams=false }
+    }
+    def moduleName = project.name
+    def packageAid = moduleName == 'btc-eth' ? '5361746F43686970' : moduleName == 'xmr' ? 'F05641554C54584D' : 'F05641554C545851'
+    def capFile = layout.buildDirectory.file("javacard/vault-${moduleName}.cap")
+    tasks.register('convertJavacard') {
+        inputs.dir('src/main/java'); inputs.files(configurations.javacardTool); inputs.dir("$sdk/lib")
+        inputs.property('packageAid', packageAid); outputs.file(capFile)
+        doLast {
+            def out=capFile.get().asFile; out.parentFile.mkdirs()
+            def sources=file('src/main/java').absolutePath
+            ant.taskdef(name:'javacard', classname:'pro.javacard.ant.JavaCard', classpath:configurations.javacardTool.asPath)
+            ant.javacard(jckit:sdk) {
+                cap(aid:packageAid,version:'0.1',targetsdk:'3.0.4',output:out.absolutePath,sources:sources,ints:moduleName!='btc-eth') {
+                    if (moduleName == 'btc-eth') {
+                        applet('class':'org.satochip.applet.Satochip', aid:packageAid+'00')
+                        applet('class':'org.satochip.applet.NDEFApplet', aid:packageAid+'01')
+                    } else {
+                        applet('class':'org.satochip.applet.XmrApplet', aid:packageAid+'01')
+                    }
+                }
+            }
+        }
+    }
+    tasks.named('assemble') { dependsOn 'convertJavacard' }
+}
+// Candidate owner/lifecycle tests use instrumented simulator adapters. The
+// converter above deliberately reads src/main/java directly, never this tree.
+project(':xmr-candidate') {
+    def simulation = layout.buildDirectory.dir('simulator-sources')
+    tasks.register('prepareSimulator', Sync) {
+        from('src/main/java') { exclude '**/Biginteger.java', '**/XmrBackendFactory.java' }
+        from 'src/simulator/java'
+        into simulation
+    }
+    sourceSets.main.java.setSrcDirs([simulation])
+    tasks.named('compileJava') { dependsOn 'prepareSimulator' }
+}

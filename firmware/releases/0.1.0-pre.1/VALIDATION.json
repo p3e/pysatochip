@@ -1,0 +1,64 @@
+{
+  "btc_eth_hardware_during_packaging": false,
+  "converter_passed": [
+    "btc-eth",
+    "xmr",
+    "xmr-candidate"
+  ],
+  "date": "2026-11-28",
+  "physical_security_qualified": false,
+  "production_qualified": false,
+  "python_sdk_regression": {
+    "baseline_commit": "7f4198a759fc61481da4d89783ebca33399b04fc",
+    "command": "python tests/run_all.py",
+    "environment_detail": "CLI test modules cannot import missing optional websockets dependency.",
+    "environment_errors": 2,
+    "errors": 5,
+    "existing_code_detail": "SecretDecryption backup trust tests raise UnboundLocalError for local variable type.",
+    "existing_code_errors": 3,
+    "identical_baseline_failures": true,
+    "python_sdk_modified": false,
+    "tests": 334
+  },
+  "rebuilt_cap_components_match": [
+    "btc-eth",
+    "xmr",
+    "xmr-candidate"
+  ],
+  "schema": 1,
+  "simulator_suites": {
+    "btc-eth": [
+      {
+        "errors": 0,
+        "failures": 0,
+        "name": "Test the Satochip Applet",
+        "skipped": 5,
+        "tests": 36
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "name": "Secp256k1 fast reduction modulo p",
+        "skipped": 0,
+        "tests": 4
+      }
+    ],
+    "xmr-candidate": [
+      {
+        "errors": 0,
+        "failures": 0,
+        "name": "org.satochip.applet.XmrAppletTest",
+        "skipped": 0,
+        "tests": 89
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "name": "org.satochip.applet.XmrMigrationFreezeTest",
+        "skipped": 0,
+        "tests": 25
+      }
+    ]
+  },
+  "xmr_funded_build": "Exact original CAP published; binary components reproduced from materialized source. Historical mainnet test, not repeated during packaging."
+}

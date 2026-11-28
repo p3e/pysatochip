@@ -1,0 +1,1 @@
+package org.satochip.applet; final class XmrProfile { static final boolean INSTALL_DIAGNOSTICS = false; static final boolean QUALIFY_SIGNING = false; static final boolean QUALIFY_ASSISTED = false; static final boolean FUNDED_TEST = true; static final boolean SIGNING_ENABLED = true; static final boolean ASSISTED_ENABLED = true; }

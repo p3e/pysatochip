@@ -5,7 +5,6 @@ on:
     branches: [master]
     paths:
       - 'CREDITS.md'
-      - 'LICENSES/**'
       - 'firmware/NOTICE.md'
       - 'firmware/licenses/**'
       - 'firmware/releases/0.1.0-pre.1/*.md'

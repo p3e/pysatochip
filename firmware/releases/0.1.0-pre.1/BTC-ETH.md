@@ -1,4 +1,4 @@
-P3E's first **Vault BTC / ETH** prerelease for Java Card 3.0.4.
+**Vault BTC / ETH** prerelease for Java Card 3.0.4.
 
 Includes the current portable Satochip-derived source, a newly built CAP,
 corresponding source archive, SHA-256 checksums, attribution and build instructions.
@@ -12,8 +12,7 @@ separate from the applet's internal protocol version.
 
 The source archive contains both currency applets and the separately labelled
 XMR diagnostic candidate. `SHA256SUMS` covers the complete distribution; each
-release attaches its relevant CAP files. The original Python SDK remains in
-the repository; this release does not rename or release that Python package.
+release attaches its relevant CAP files. The wallet application and host library are maintained separately.
 
 See `firmware/QUALIFICATION.md` and `firmware/releases/0.1.0-pre.1/VALIDATION.json`
 in the source archive for test scope and remaining limitations. Original

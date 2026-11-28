@@ -1,13 +1,7 @@
-# Vault — credits and provenance
+# Credits
 
-Vault is maintained by [P3E](https://github.com/p3e). Its firmware, host library
-and research build on the projects below. The Vault name identifies this
-distribution and its changes; it does not replace upstream authorship.
-
-This inventory distinguishes adapted source, mathematical/protocol references,
-external dependencies and work on the companion application. Original source
-headers and license texts remain authoritative. No upstream endorsement or
-security certification is implied.
+Sources and dependencies used by the card firmware. Original authorship and
+license headers are retained.
 
 ## Firmware source and research
 
@@ -30,23 +24,6 @@ inventory/freeze path. Their individual AGPL/MIT headers remain in the source.
 The frozen release manifest records the exact source hashes; a recorded
 reference is not a claim that the complete upstream repository is shipped.
 
-## Retained Python SDK
-
-| Project or contributor | Where used | License or attribution |
-| --- | --- | --- |
-| [pysatochip](https://github.com/Toporin/pysatochip), Toporin and contributors | The `pysatochip/` package, `satochip_cli.py`, tests and inherited SDK documentation | [LGPL v3 distribution license](LICENSE); Apache/MIT and individual headers retained. The Python package and command names remain unchanged for compatibility. |
-| [Electrum](https://github.com/spesmilo/electrum), Thomas Voegtlin and the Electrum developers | `ecc.py`, the public-math code moved to `ec_math.py`, `electrum_mnemonic.py`, and constants/reference code | MIT-style headers in the files, also collected in [LICENSES/LICENSE-Electrum](LICENSES/LICENSE-Electrum). |
-| [Electron Cash](https://github.com/Electron-Cash/Electron-Cash), Electron Cash and inherited Electrum contributors | `pysatochip/util.py`, which identifies the original `lib/util.py` and `lib/bitcoin.py` | [MIT license](LICENSES/LICENSE-Electron-Cash); source links retained in the module. |
-| [bip44-constants](https://github.com/bitcoinjs/bip44-constants), BitcoinJS contributors | Coin constants adapted in `pysatochip/slip44.py` | [MIT notice](LICENSES/LICENSE-bip44-constants). |
-| [Stephen Rothery / 3rdIteration](https://github.com/3rdIteration) | `pysatochip/SecretDecryption.py` | Original 2023 copyright and LGPL-3.0-or-later header retained. |
-| [Eli Bendersky](https://eli.thegreenplace.net/2009/03/07/computing-modular-square-roots-in-python/) | Modular-square-root algorithm reference named in `ec_math.py` | Original source attribution retained; this is a reference credit, not a newly assigned license. |
-
-Bitcoin derivation/signing tests cite the authors of the
-[Bitcoin BIPs](https://github.com/bitcoin/bips), including BIP32, BIP327, BIP340,
-BIP341 and BIP86. Coin types and blinding-key derivation also refer to
-[SatoshiLabs SLIPs](https://github.com/satoshilabs/slips), including SLIP44 and
-SLIP77. The corresponding comments and test-vector provenance remain intact.
-
 ## Build, test and provisioning tools
 
 These are build/runtime dependencies or development tools, not code embedded in
@@ -64,57 +41,7 @@ the CAP unless separately identified above.
 | [Bouncy Castle Java](https://github.com/bcgit/bc-java) | Test-side cryptographic provider/reference operations. |
 | [JUnit](https://github.com/junit-team/junit5) | Java test framework. |
 | [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro) | Card-management tool used during local firmware development and provisioning; not bundled in this repository's firmware release. |
-| [Eclipse JDT](https://github.com/eclipse-jdt/eclipse.jdt.core) | ECJ compiler used in earlier standalone arithmetic probes; not the published Gradle build's compiler. |
 | [actions/checkout](https://github.com/actions/checkout) | GitHub Actions source checkout. |
 
-The Python SDK declares dependencies on
-[pyscard](https://github.com/LudovicRousseau/pyscard),
-[cryptography](https://github.com/pyca/cryptography),
-[pyOpenSSL](https://github.com/pyca/pyopenssl),
-[PyCryptodome](https://github.com/Legrandin/pycryptodome),
-[pyaes](https://github.com/ricmoo/pyaes), and
-[certifi](https://github.com/certifi/python-certifi).
-The optional embedded backend uses
-[embit](https://github.com/diybitcoinhardware/embit) and
-[libsecp256k1](https://github.com/bitcoin-core/secp256k1).
-CLI extras use [python-mnemonic](https://github.com/trezor/python-mnemonic),
-[Click](https://github.com/pallets/click),
-[websockets](https://github.com/python-websockets/websockets),
-[python-nostr](https://github.com/jeffthibault/python-nostr), and
-[cbor2](https://github.com/agronholm/cbor2).
-[Python](https://github.com/python/cpython),
-[setuptools](https://github.com/pypa/setuptools), and their dependency authors
-provide the host/build environment. OpenSSL is supplied through the relevant
-cryptography packages. These external packages retain their own licenses and
-are resolved from the dependency declarations rather than vendored here.
 
-## Companion application and development references
-
-The desktop wallet is not included in this firmware repository. To credit the
-broader Vault work without implying these projects are firmware dependencies:
-
-- [Hallmark](https://github.com/nutlope/hallmark), including its Vantage theme,
-  informed the desktop interface design.
-- [Geologica](https://github.com/google/fonts/tree/main/ofl/geologica) supplied
-  the desktop typeface under the SIL Open Font License.
-- [GTK](https://gitlab.gnome.org/GNOME/gtk),
-  [PyGObject](https://gitlab.gnome.org/GNOME/pygobject) and
-  [WebKitGTK/WebKit](https://github.com/WebKit/WebKit) support the native wrapper.
-- [NEAR Intents 1Click SDK](https://github.com/defuse-protocol/one-click-sdk-typescript)
-  supplied quote-signature payload references and fixtures used by the desktop
-  swap integration; its ISC notice is retained with that application.
-- The [Ethereum JSON-RPC specification](https://ethereum.org/developers/docs/apis/json-rpc/),
-  Bitcoin BIPs and Monero protocol sources informed the host transaction paths.
-  Public RPC providers are services, not bundled source code.
-
-## License map and release history
-
-The repository-root [LICENSE](LICENSE) belongs to the Python SDK. The firmware
-has its own [LICENSE](firmware/LICENSE), [NOTICE](firmware/NOTICE.md) and
-[license directory](firmware/licenses/). SDK-specific supplementary notices are
-in [LICENSES](LICENSES). Each file's original copyright and license still applies.
-
-The `0.1.0-pre.1` release tags and original source/CAP assets refer to commit
-`319a7c03a6b046bfc7a002f81f6b3d9614af3912`. Rebranding the repository does not
-rewrite those artifacts. Their release pages link to this inventory and attach
-a separate attribution supplement containing the updated credits and notices.
+See [license scope](firmware/NOTICE.md) and [license notices](firmware/licenses).

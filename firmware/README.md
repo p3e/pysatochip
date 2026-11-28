@@ -1,6 +1,6 @@
 # Vault
 
-P3E smart-card firmware for Bitcoin, Ethereum and Monero, targeting the J3R180.
+Smart-card firmware for Bitcoin, Ethereum and Monero, targeting the J3R180.
 
 | Package | Source | Release scope |
 | --- | --- | --- |
@@ -62,7 +62,6 @@ BTC/ETH also includes the existing NDEF helper applet. A card installation is
 not an upgrade of a saved wallet: deleting an applet deletes its card state.
 The XMR build requires the Vault authenticated provisioning/host protocol and a
 verified recovery plan; a generic CAP loader alone does not configure a wallet.
-This publication contains firmware and the existing Python SDK, not the Vault
-desktop application or a newly qualified installer. SOL is not supported.
+The [wallet application](https://github.com/p3e/vault-wallet) is maintained separately.
 
 Read the [complete credits](../CREDITS.md), [attribution](NOTICE.md) and the [license](LICENSE) before redistribution.

@@ -38,7 +38,7 @@ def attribution_bundle():
     """Package public notices only, with stable timestamps and explicit roots."""
     repo = ROOT.parent
     paths = [repo / 'CREDITS.md', repo / 'LICENSE', ROOT / 'LICENSE', ROOT / 'NOTICE.md']
-    for directory in (repo / 'LICENSES', ROOT / 'licenses'):
+    for directory in (ROOT / 'licenses',):
         paths.extend(sorted(directory.iterdir()))
     raw = io.BytesIO()
     with gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as gz:

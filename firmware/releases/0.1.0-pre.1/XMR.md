@@ -1,4 +1,4 @@
-P3E's first **Vault XMR** prerelease for the J3R180.
+**Vault XMR** prerelease for the J3R180.
 
 Two explicitly separate builds of the XMR applet are provided:
 
@@ -19,7 +19,7 @@ establish native cryptography or physical security.
 General recovery, card management policy and physical-security qualification
 remain incomplete. Migration freeze is not a complete recovery handoff. Normal
 XMR installation and sending remain gated in the desktop app. Installing a CAP
-alone does not provision the authenticated Vault wallet. SOL is not supported.
+alone does not provision the authenticated Vault wallet.
 
 Includes complete source, build instructions, licenses, validation details and
 SHA-256 checksums. No wallet secrets or user transaction identifiers are included.
